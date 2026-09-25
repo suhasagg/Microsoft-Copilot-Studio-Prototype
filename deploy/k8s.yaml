@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: enterprise-agent}
+spec:
+ replicas: 3
+ selector: {matchLabels: {app: enterprise-agent}}
+ template:
+  metadata: {labels: {app: enterprise-agent}}
+  spec:
+   automountServiceAccountToken: false
+   containers:
+   - name: api
+     image: enterprise-agent:1.0
+     securityContext: {runAsNonRoot: true,allowPrivilegeEscalation: false,readOnlyRootFilesystem: true,capabilities: {drop: ["ALL"]}}
+     resources: {requests: {cpu: "250m",memory: "256Mi"},limits: {cpu: "2",memory: "1Gi"}}
