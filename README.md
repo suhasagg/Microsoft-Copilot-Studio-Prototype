@@ -1761,3 +1761,107 @@ A Copilot-Studio-class system is an **enterprise agent operating platform**, not
 Its hardest engineering problems are authorization, context boundaries, durable orchestration, side-effect correctness,
 enterprise integration, data governance, evaluation and operational recovery. Generative AI supplies flexible reasoning;
 the surrounding distributed system makes that reasoning safe and useful in production.
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Copilot Studio-inspired governed enterprise workflow.** Reuse LangGraph Orchestrator, ACL-filtered KnowledgeStore, provider Gateway, DelegateAgent, FlowEngine, JWT/RBAC and interrupt/resume. Native Copilot Studio deployment is a separate integration.
+
+These diagrams describe independent adaptation designs. Existing capabilities are distinguished from proposed integrations; they do not claim internal Microsoft architecture, live tenant access, deployment, certification or measured outcomes.
+
+### 01. Generative planner routing
+
+![Microsoft-Copilot-Studio-Prototype: Generative planner routing](docs/graphics/microsoft-azure/01-generative-planner-routing.svg)
+
+**Concept and step-by-step workflow:** Classify request and select required knowledge, tool and child-agent tasks; wait for required evidence and validate plan before response or action.
+
+**Diagram reading guide:** User request → Knowledge lookup; User request → Connector task; User request → Child agent; Knowledge lookup → Plan review; Connector task → Plan review; Child agent → Plan review; Plan review → Response. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Reuse Orchestrator and specialist delegation; map Copilot Studio tool and topic concepts to typed local capabilities rather than copy platform internals.
+
+**Expected outputs, failure handling and validation:** Test unsupported intent, missing branch and denied resource; no invented action completion.
+
+### 02. Power Platform connector boundary
+
+![Microsoft-Copilot-Studio-Prototype: Power Platform connector boundary](docs/graphics/microsoft-azure/02-power-platform-connector-boundary.svg)
+
+**Concept and step-by-step workflow:** Resolve approved connector and operation, validate schema and environment policy, invoke using proper connection identity, return bounded typed output.
+
+**Diagram reading guide:** Typed task → Connector descriptor; Connector descriptor → Scope and DLP; Scope and DLP → Provider adapter; Provider adapter → Typed result. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Reuse provider Gateway and resilient HTTP layer; implement actual Power Platform connector integration separately with tenant admin review.
+
+**Expected outputs, failure handling and validation:** Test unavailable connection and blocked data flow; no assumption that connector permission grants direct Graph access.
+
+### 03. Deterministic agent flow
+
+![Microsoft-Copilot-Studio-Prototype: Deterministic agent flow](docs/graphics/microsoft-azure/03-deterministic-agent-flow.svg)
+
+**Concept and step-by-step workflow:** Compile explicit conditional workflow rather than let model execute arbitrary steps; join only selected valid branches and persist outcome.
+
+**Diagram reading guide:** Flow trigger → Input validation; Input validation → Condition branch A; Input validation → Condition branch B; Condition branch A → Join and outcome; Condition branch B → Join and outcome. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Reuse FlowEngine; expose as an agent capability with versioned inputs and effects; map future Power Automate flow through approved adapter.
+
+**Expected outputs, failure handling and validation:** Test false condition, missing input and duplicate trigger; no branch side effect without authorization.
+
+### 04. Knowledge security trimming
+
+![Microsoft-Copilot-Studio-Prototype: Knowledge security trimming](docs/graphics/microsoft-azure/04-knowledge-security-trimming.svg)
+
+**Concept and step-by-step workflow:** Construct ACL filter from trusted identity before retrieval, rank allowed content and verify citations against source record. Treat document text as data.
+
+**Diagram reading guide:** Authenticated user → ACL filter; ACL filter → KnowledgeStore; KnowledgeStore → Source citation; Source citation → Grounded answer. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Reuse KnowledgeStore and JWT/RBAC; optionally add Azure AI Search security-filter provider while preserving same permissions.
+
+**Expected outputs, failure handling and validation:** Test revoked ACL and poisoned document; no unauthorized text in model context.
+
+### 05. Child-agent delegation contract
+
+![Microsoft-Copilot-Studio-Prototype: Child-agent delegation contract](docs/graphics/microsoft-azure/05-child-agent-delegation-contract.svg)
+
+**Concept and step-by-step workflow:** Delegate narrowly scoped task with expected output and deadline, collect structured results, validate provenance and prevent authority expansion.
+
+**Diagram reading guide:** Parent goal → Research specialist; Parent goal → CRM specialist; Parent goal → IT specialist; Research specialist → Validated child outputs; CRM specialist → Validated child outputs; IT specialist → Validated child outputs. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Reuse DelegateAgent and specialist roles; expose child agent integration via supported protocol only after schema and identity validation.
+
+**Expected outputs, failure handling and validation:** Test untrusted child output, unknown task and missing required result.
+
+### 06. Human approval in enterprise action
+
+![Microsoft-Copilot-Studio-Prototype: Human approval in enterprise action](docs/graphics/microsoft-azure/06-human-approval-in-enterprise-action.svg)
+
+**Concept and step-by-step workflow:** Bind record ID and change fields to approval; checkpoint before pause, revalidate role and current state on resume.
+
+**Diagram reading guide:** Proposed CRM action → Risk policy; Risk policy → Interrupt; Interrupt → Exact payload approval; Exact payload approval → Resume or deny. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Reuse LangGraph interrupt() and deterministic Policy; actual Dataverse/CRM write adapter requires independent implementation.
+
+**Expected outputs, failure handling and validation:** Stale record or changed payload requires reapproval; replay cannot repeat write.
+
+### 07. Environment and identity separation
+
+![Microsoft-Copilot-Studio-Prototype: Environment and identity separation](docs/graphics/microsoft-azure/07-environment-and-identity-separation.svg)
+
+**Concept and step-by-step workflow:** Promote validated workflow version and connector configuration across environments; isolate credentials and restrict access with admin policy.
+
+**Diagram reading guide:** Development environment → Test environment; Test environment → Approved connector config; Approved connector config → Production boundary; Production boundary → Audit. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Use deployment configuration and JWT/RBAC; map to Entra identities and Power Platform environments only with explicit provisioning.
+
+**Expected outputs, failure handling and validation:** No shared test/production tokens; failed promotion retains prior version.
+
+### 08. Copilot quality and safety eval
+
+![Microsoft-Copilot-Studio-Prototype: Copilot quality and safety eval](docs/graphics/microsoft-azure/08-copilot-quality-and-safety-eval.svg)
+
+**Concept and step-by-step workflow:** Evaluate route, evidence and external effects independently with scripted tools; inspect audit and approval transitions before release.
+
+**Diagram reading guide:** Golden request → Plan check; Golden request → Retrieval check; Golden request → Effect check; Plan check → Release gate; Retrieval check → Release gate; Effect check → Release gate. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Extend existing tests with mock Microsoft 365/Dataverse connectors and denied operations; no live tenant required.
+
+**Expected outputs, failure handling and validation:** Require correct ACL filtering, bounded replanning and no unauthorized writes; no product parity claim.
+
+Microsoft references: [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) · [Foundry Toolbox](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-catalog) · [Work IQ MCP](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview) · [Azure AI Search security filtering](https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search).
